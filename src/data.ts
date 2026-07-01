@@ -236,6 +236,18 @@ export const PRODUCTS: Product[] = [
     description: 'Antibacterial skin ointment',
     stockStatus: 'IN STOCK'
   },
+  {
+    id: 'fa5',
+    idCode: 'AID-05',
+    name: 'Moov Active Spray',
+    price: 150,
+    category: 'First Aid & Emergency',
+    imageEmoji: '💨',
+    imageUrl: '/images/pain_relief_spray.svg',
+    type: 'spray',
+    description: 'Fast acting bone and muscle pain relief',
+    stockStatus: 'IN STOCK'
+  },
 
   // Health & Nutrition
   {
