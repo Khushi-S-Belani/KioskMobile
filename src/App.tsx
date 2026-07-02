@@ -428,43 +428,71 @@ export default function App() {
           )}
           
           <div className="flex items-center gap-2 min-w-0">
-            <Logo 
-              className="w-8 h-8 rounded-md border border-[#006e2f]/20 shadow-sm flex-shrink-0" 
-            />
-            <h1 className="font-sans font-extrabold text-xl tracking-tight text-[#006e2f] truncate">
-              Smart Kiosk
-            </h1>
+            {screen === 'landing' ? (
+              <div className="flex items-center gap-2 min-w-0">
+                <Logo 
+                  className="w-8 h-8 rounded-md border border-[#006e2f]/20 shadow-sm flex-shrink-0" 
+                />
+                <h1 className="font-sans font-extrabold text-xl tracking-tight text-[#006e2f] truncate">
+                  Smart Kiosk
+                </h1>
+              </div>
+            ) : (
+              <h1 className="font-sans font-bold text-xl tracking-tight text-primary truncate">
+                {screen === 'products' ? 'Products' : screen === 'cart' ? 'My Cart' : 'Payment'}
+              </h1>
+            )}
           </div>
         </div>
 
         <div className="flex items-center gap-2 flex-shrink-0">
-          {/* English / Hindi / Gujarati Switcher */}
-          <div className="flex bg-slate-100 rounded-full p-1 border border-slate-200 shadow-inner">
-            <button 
-              onClick={() => setLang('en')}
-              className={`px-4 py-1.5 text-xs font-extrabold rounded-full transition-all cursor-pointer ${
-                lang === 'en' ? 'bg-[#006b2c] text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              EN
-            </button>
-            <button 
-              onClick={() => setLang('hi')}
-              className={`px-4 py-1.5 text-xs font-extrabold rounded-full transition-all cursor-pointer ${
-                lang === 'hi' ? 'bg-[#006b2c] text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              हिं
-            </button>
-            <button 
-              onClick={() => setLang('gu')}
-              className={`px-4 py-1.5 text-xs font-extrabold rounded-full transition-all cursor-pointer ${
-                lang === 'gu' ? 'bg-[#006b2c] text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              ગુ
-            </button>
-          </div>
+          {screen === 'landing' && (
+            /* English / Hindi / Gujarati Switcher */
+            <div className="flex bg-slate-100 rounded-full p-1 border border-slate-200 shadow-inner">
+              <button 
+                onClick={() => setLang('en')}
+                className={`px-4 py-1.5 text-xs font-extrabold rounded-full transition-all cursor-pointer ${
+                  lang === 'en' ? 'bg-[#006b2c] text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                EN
+              </button>
+              <button 
+                onClick={() => setLang('hi')}
+                className={`px-4 py-1.5 text-xs font-extrabold rounded-full transition-all cursor-pointer ${
+                  lang === 'hi' ? 'bg-[#006b2c] text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                हिं
+              </button>
+              <button 
+                onClick={() => setLang('gu')}
+                className={`px-4 py-1.5 text-xs font-extrabold rounded-full transition-all cursor-pointer ${
+                  lang === 'gu' ? 'bg-[#006b2c] text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                ગુ
+              </button>
+            </div>
+          )}
+
+
+
+          {screen === 'products' && (
+            <>
+              <button 
+                onClick={() => setScreen('cart')}
+                className="relative text-primary hover:opacity-80 transition-opacity active:scale-90 p-1.5 rounded-full hover:bg-secondary-container cursor-pointer"
+              >
+                <ShoppingCart size={20} className="stroke-[2.5]" />
+                {getCartCount() > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 bg-rose-500 text-white text-[9px] font-extrabold w-4 h-4 flex items-center justify-center rounded-full border border-white">
+                    {getCartCount()}
+                  </span>
+                )}
+              </button>
+            </>
+          )}
         </div>
       </header>
 
